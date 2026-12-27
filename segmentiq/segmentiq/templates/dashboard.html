@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<h1>Know which customers to win, keep and grow</h1>
+<p class="sub">K-Means groups {{total}} customers by income, spending score and order frequency. KNN places new customers into a group.</p>
+<div class="stats">
+<div><b>{{total}}</b>Customers analysed</div><div><b>{{summary|length}}</b>Segments found</div>
+<div><b>{{'%.2f'|format(silhouette)}}</b>Silhouette score</div><div><b>{{'%.0f'|format(accuracy*100)}}%</b>KNN match with K-Means labels</div></div>
+<section class="panel"><h2>Customer map: income vs spending</h2><div class="chart tall"><canvas id="map"></canvas></div></section>
+<div class="two"><section class="panel"><h2>Segment share</h2><div class="chart"><canvas id="share"></canvas></div></section>
+<section class="panel"><h2>Elbow method</h2><div class="chart"><canvas id="elbow"></canvas></div></section></div>
+<h2>What to do with each segment</h2><div class="cards">
+{% for name, s in summary.items() %}<article style="--c:{{segments[name][1]}}"><h3>{{name}}</h3>
+<p>{{s['count']}} customers, average age {{s.age}}</p>
+<p>Income ₹{{s.income}}L, score {{s.score}}, {{s.freq}} orders a year</p><strong>{{segments[name][2]}}</strong></article>{% endfor %}</div>
+<script>
+const P={{points|tojson}}, S={{summary|tojson}}, C={ {% for n,s in segments.items() %}"{{n}}":"{{s[1]}}",{% endfor %} };
+Chart.defaults.color="#cbd5ff";Chart.defaults.borderColor="#ffffff14";Chart.defaults.maintainAspectRatio=false;
+const axis=t=>({title:{display:true,text:t}});
+new Chart(map,{type:"scatter",data:{datasets:Object.keys(P).map(n=>({label:n,data:P[n],backgroundColor:C[n]}))},options:{scales:{x:axis("Annual income (₹ lakh)"),y:axis("Spending score")}}});
+new Chart(share,{type:"doughnut",data:{labels:Object.keys(S),datasets:[{data:Object.values(S).map(s=>s.count),backgroundColor:Object.keys(S).map(n=>C[n]),borderWidth:0}]},options:{plugins:{legend:{position:"bottom"}}}});
+new Chart(document.getElementById("elbow"),{type:"line",data:{labels:[1,2,3,4,5,6,7,8,9,10],datasets:[{data:{{elbow|tojson}},borderColor:"#8b5cf6",pointRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:axis("Number of clusters (k)"),y:axis("Inertia")}}});
+</script>{% endblock %}

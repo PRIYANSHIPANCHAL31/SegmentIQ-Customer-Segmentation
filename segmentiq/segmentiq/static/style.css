@@ -1,0 +1,23 @@
+*{box-sizing:border-box;margin:0}
+body{font-family:Sora,sans-serif;color:#fff;line-height:1.6;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#4c1d9566,transparent 55%),radial-gradient(ellipse at 0 30%,#1d4ed844,transparent 50%),#070b24}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 5%;border-bottom:1px solid #ffffff14}
+a{color:#c4b5fd;text-decoration:none}nav div a{margin-left:8px;padding:8px 14px;border-radius:99px;color:#cbd5ff}
+a.on,button{background:linear-gradient(110deg,#7c3aed,#2563eb);color:#fff!important}
+.logo{font-weight:700;font-size:1.35rem;color:#fff}
+main{max-width:1150px;margin:auto;padding:40px 20px}
+h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.2;max-width:20ch}h2{font-size:1.15rem;margin-bottom:14px}
+.sub{color:#b4bce8;margin:12px 0 28px;max-width:65ch}
+.stats,.cards,.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:22px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.stats div{color:#b4bce8;border-left:3px solid #7c3aed;padding-left:16px}.stats b{display:block;font-size:2rem;color:#fff}
+.panel,article{background:#111842cc;border:1px solid #8b5cf633;border-radius:16px;padding:22px;margin-bottom:22px}
+article{border-top:3px solid var(--c);margin:0}article p{color:#b4bce8;font-size:.85rem;margin:6px 0}
+.chart{position:relative;height:300px}.tall{height:420px}
+label{display:block;margin-bottom:14px}small{color:#8f99d0}
+input,select{display:block;width:100%;background:#070b24;color:#fff;border:1px solid #8b5cf655;border-radius:10px;padding:11px;font:inherit}
+button{border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}.filters input,.filters select{width:auto}
+.result h2{font-size:2rem;color:var(--c)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem;white-space:nowrap}td,th{text-align:left;padding:10px;border-bottom:1px solid #ffffff14}
+footer{text-align:center;color:#8f99d0;padding:24px;font-size:.8rem}

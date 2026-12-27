@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Customers</h1><p class="sub">{{total}} customers match your filters.</p>
+<form class="filters"><input name="q" placeholder="Search ID, e.g. C0012" value="{{request.args.get('q','')}}">
+<select name="segment"><option value="">All segments</option>{% for n in segments %}<option {{'selected' if request.args.get('segment')==n}}>{{n}}</option>{% endfor %}</select>
+<button>Apply filters</button><a href="{{url_for('export', q=request.args.get('q',''), segment=request.args.get('segment',''))}}">Download CSV</a></form>
+<section class="panel scroll"><table><tr><th>ID</th><th>Age</th><th>Income (₹L)</th><th>Score</th><th>Orders</th><th>Segment</th></tr>
+{% for r in rows %}<tr><td>{{r.customer_id}}</td><td>{{r.age}}</td><td>{{r.income}}</td><td>{{r.spending_score|int}}</td><td>{{r.frequency|int}}</td><td style="color:{{segments[r.segment][1]}}">{{r.segment}}</td></tr>{% endfor %}</table></section>
+<p>{% if page>1 %}<a href="{{url_for('customers', page=page-1, q=request.args.get('q',''), segment=request.args.get('segment',''))}}">Previous</a> {% endif %}
+Page {{page}} of {{pages}}
+{% if page<pages %} <a href="{{url_for('customers', page=page+1, q=request.args.get('q',''), segment=request.args.get('segment',''))}}">Next</a>{% endif %}</p>{% endblock %}

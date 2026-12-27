@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>Predict a customer’s segment</h1><p class="sub">Enter three details to get the segment and a suggested action.</p>
+<div class="two"><form method="post" class="panel">
+{% for key,label,lo,hi in [('income','Annual income (₹ lakh)',1,30),('spending_score','Spending score',1,100),('frequency','Orders per year',1,40)] %}
+<label>{{label}}<input type="number" step="any" name="{{key}}" min="{{lo}}" max="{{hi}}" value="{{request.form.get(key,'')}}" required><small>{{lo}} to {{hi}}</small></label>{% endfor %}
+<button>Predict segment</button></form>
+<section class="panel">{% if result %}<div style="--c:{{segments[result.segment][1]}}" class="result"><p>This customer belongs to</p><h2>{{result.segment}}</h2>
+<p>{{result.confidence}}% of the nearest neighbours agree</p><strong>{{segments[result.segment][2]}}</strong></div>
+{% elif error %}<p>{{error}}</p>{% else %}<p>Your prediction will appear here.</p>{% endif %}</section></div>
+<section class="panel scroll"><h2>Recent predictions</h2>{% if history %}<table><tr><th>Time</th><th>Income</th><th>Score</th><th>Orders</th><th>Segment</th></tr>
+{% for h in history %}<tr><td>{{h.created_at}}</td><td>{{h.income}}</td><td>{{h.spending_score}}</td><td>{{h.frequency}}</td><td>{{h.segment}}</td></tr>{% endfor %}</table>
+{% else %}<p>No predictions yet. Try one above.</p>{% endif %}</section>{% endblock %}
